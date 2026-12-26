@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: #f4f6f8;
+  color: #0f172a;
+}
+
+/* Thermal paper realistic serrated edge effect using CSS radial mask/gradient */
+.receipt-paper {
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  position: relative;
+  box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.22), 0 2px 6px -1px rgba(15, 23, 42, 0.08);
+}
+
+.receipt-paper::before,
+.receipt-paper::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 12px 8px;
+}
+
+.receipt-paper::before {
+  top: -7px;
+  background-image:
+    linear-gradient(135deg, transparent 33.33%, #ffffff 33.33%, #ffffff 66.66%, transparent 66.66%),
+    linear-gradient(225deg, transparent 33.33%, #ffffff 33.33%, #ffffff 66.66%, transparent 66.66%);
+  background-position: 0 0;
+}
+
+.receipt-paper::after {
+  bottom: -7px;
+  background-image:
+    linear-gradient(45deg, transparent 33.33%, #ffffff 33.33%, #ffffff 66.66%, transparent 66.66%),
+    linear-gradient(315deg, transparent 33.33%, #ffffff 33.33%, #ffffff 66.66%, transparent 66.66%);
+  background-position: 0 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Dedicated thermal print styles */
+#thermal-print-area {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 0mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #thermal-print-area {
+    display: block !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: "IBM Plex Mono", "Courier New", Courier, monospace !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #thermal-print-area.paper-58 {
+    width: 58mm !important;
+    padding: 2mm 3mm 6mm 3mm !important;
+    font-size: 9pt !important;
+    line-height: 1.32 !important;
+  }
+
+  #thermal-print-area.paper-80 {
+    width: 80mm !important;
+    padding: 3mm 4mm 8mm 4mm !important;
+    font-size: 10pt !important;
+    line-height: 1.38 !important;
+  }
+}
